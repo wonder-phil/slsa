@@ -1,17 +1,17 @@
 Ubuntu 24+
 --
 
-> sudo apt update
-> sudo apt install -y docker.io git jq openssl python3
-> sudo groupadd docker
-> sudo usermod -aG docker $USER
-> newgrp docker
+> sudo apt update <br />
+> sudo apt install -y docker.io git jq openssl python3 <br />
+> sudo groupadd docker <br />
+> sudo usermod -aG docker $USER <br />
+> newgrp docker <br />
+<br /> <br />
+> docker volume create jks <br />
+> docker run  --name jenkins -p 8089:8080 -id -v jks:/var/jenkins_home   jenkins/jenkins <br />
 
-> docker volume create jks
-> docker run  --name jenkins -p 8089:8080 -id -v jks:/var/jenkins_home   jenkins/jenkins
-
-Get Jenkins password
-> sudo docker exec jenkins  cat /var/jenkins_home/secrets/initialAdminPassword
+Get Jenkins password <br />
+> sudo docker exec jenkins  cat /var/jenkins_home/secrets/initialAdminPassword <br /> <br />
 
 Login to Jenkins and put this Groovy pipeline in it
 
