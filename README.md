@@ -1,1 +1,2 @@
-# salsa
+# SLSA (Supply-chain Levels for Software Artifacts)
+
