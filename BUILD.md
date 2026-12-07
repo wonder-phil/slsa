@@ -10,8 +10,12 @@ Ubuntu 24+
 > docker volume create jks <br />
 > docker run  --name jenkins -p 8089:8080 -id -v jks:/var/jenkins_home   jenkins/jenkins <br />
 
+Point a browser to http://localhost:8089
+
 Get Jenkins password <br />
 > sudo docker exec jenkins  cat /var/jenkins_home/secrets/initialAdminPassword <br /> <br />
+
+
 
 Login to Jenkins and put this Groovy pipeline in it
 
