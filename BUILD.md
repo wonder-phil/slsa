@@ -17,9 +17,18 @@ Get Jenkins password <br />
 
 
 
-Login to Jenkins and put this Groovy pipeline in it
+Login to Jenkins and follow these steps using the pipeline code below:
 
-```
+1. Open your Jenkins dashboard and click New Item on the left menu.
+2. Enter a name for your job (e.g., Hello-SLSA), select Pipeline, and click OK.
+3. Scroll down to the Pipeline section at the bottom of the configuration page.
+4. Ensure the Definition dropdown is set to Pipeline script.
+5. Paste the corrected code into the Script text box.
+6. Click Save, then click Build Now on the left menu to run it
+
+
+> put the next pipeline in the "new item/pipeline":
+
 pipeline {
 
     agent any
@@ -57,4 +66,6 @@ public class Hello {
         }
     }
 }
+
 ```
+
