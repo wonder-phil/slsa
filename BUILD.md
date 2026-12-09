@@ -13,7 +13,7 @@ Ubuntu 24+
 Point a browser to http://localhost:8089
 
 Get Jenkins password <br />
-> sudo docker exec jenkins  cat /var/jenkins_home/secrets/initialAdminPassword <br /> <br />
+> docker exec jenkins  cat /var/jenkins_home/secrets/initialAdminPassword <br /> <br />
 
 
 
