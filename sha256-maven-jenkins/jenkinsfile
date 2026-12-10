@@ -1,0 +1,47 @@
+
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven-3'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn -B clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn -B test'
+            }
+            post {
+                always {
+                    junit testResults: 'target/surefire-reports/TEST-*.xml',
+                          allowEmptyResults: true
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn -B package -DskipTests'
+
+                archiveArtifacts artifacts: 'target/*.jar',
+                                 fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build and tests completed successfully.'
+        }
+
+        failure {
+            echo 'Build or tests failed.'
+        }
+    }
+}
